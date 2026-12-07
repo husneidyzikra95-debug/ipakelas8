@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="description" content="Media Pembelajaran Interaktif IPA SMP/MTs Kelas VIII: Petualangan Pesawat Sederhana berbasis PWA, Simulasi, Game Edukasi, dan Evaluasi." />
+  <title>Petualangan Pesawat Sederhana – IPA Kelas VIII</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER UTAMA -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="36" height="36">
+            <circle cx="24" cy="24" r="22" fill="#ffffff" />
+            <polygon points="24,25 18,37 30,37" fill="#f97316" />
+            <line x1="8" y1="25" x2="40" y2="21" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" />
+            <rect x="9" y="17" width="8" height="8" rx="1.5" fill="#1d4ed8" />
+            <circle cx="37" cy="17" r="4" fill="#f97316" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">PETUALANGAN PESAWAT SEDERHANA</h1>
+          <p class="brand-subtitle">Media Pembelajaran Interaktif IPA • SMP/MTs Kelas VIII</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="student-badge" class="student-badge hidden" title="Identitas Siswa Aktif">
+          <span id="badge-name">Siswa</span> • <span id="badge-class">VIII</span>
+        </div>
+        <div id="timer-badge" class="timer-badge" title="Durasi Belajar Sesi Ini">
+          ⏱ <span id="session-timer">00:00</span>
+        </div>
+        <button id="btn-install-pwa" class="btn btn-orange btn-sm hidden" type="button">
+          📲 Pasang Aplikasi
+        </button>
+        <div class="role-switch" role="group" aria-label="Pilih Akses Pengguna">
+          <button id="btn-role-student" class="role-btn active" type="button">🎒 Halaman Siswa</button>
+          <button id="btn-role-teacher" class="role-btn" type="button">👩‍🏫 Halaman Guru</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       AREA UTAMA HALAMAN SISWA
+  ========================================================== -->
+  <div id="student-portal">
+    <!-- NAVIGASI MENU SISWA -->
+    <nav class="student-nav" aria-label="Menu Pembelajaran Siswa">
+      <div class="container nav-scroll">
+        <button class="nav-tab active" data-tab="home" type="button">🏠 Beranda</button>
+        <button class="nav-tab" data-tab="materi" type="button">📘 Materi (8 Topik)</button>
+        <button class="nav-tab" data-tab="simulasi" type="button">⚙️ Simulasi Interaktif</button>
+        <button class="nav-tab" data-tab="lab" type="button">🧮 Lab Perhitungan</button>
+        <button class="nav-tab" data-tab="game" type="button">🎮 Game Edukasi</button>
+        <button class="nav-tab" data-tab="evaluasi" type="button">📝 Evaluasi (20 Soal)</button>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <!-- 1. BERANDA / HALAMAN UTAMA SISWA -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <span class="pill pill-blue">Kurikulum Merdeka • IPA Kelas VIII SMP/MTs</span>
+            <h2>Jelajahi Rahasia Alat-Alat di Sekitar Kita yang Memudahkan Kerja Manusia!</h2>
+            <p class="hero-desc">
+              Pernahkah kamu berpikir mengapa gunting mudah memotong kertas, gerobak dorong mampu mengangkut pasir berat, atau katrol sumur memudahkan menimba air? Pelajari konsep, coba simulasi fisika secara langsung, hitung keuntungan mekanisnya, dan raih skor tertinggi!
+            </p>
+
+            <!-- ILUSTRASI SVG PESAWAT SEDERHANA -->
+            <div class="hero-illustration" aria-label="Ilustrasi 4 Jenis Pesawat Sederhana">
+              <svg viewBox="0 0 640 200" width="100%" height="185">
+                <rect x="0" y="0" width="640" height="200" rx="14" fill="#eff6ff" />
+                <!-- 1. Tuas -->
+                <g transform="translate(20,22)">
+                  <rect x="0" y="0" width="138" height="156" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" />
+                  <polygon points="69,92 55,118 83,118" fill="#f97316" />
+                  <line x1="22" y1="96" x2="116" y2="82" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+                  <rect x="24" y="76" width="22" height="18" rx="3" fill="#2563eb" />
+                  <circle cx="110" cy="72" r="9" fill="#fb923c" />
+                  <text x="69" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">1. Tuas / Pengungkit</text>
+                </g>
+                <!-- 2. Katrol -->
+                <g transform="translate(174,22)">
+                  <rect x="0" y="0" width="138" height="156" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" />
+                  <line x1="40" y1="22" x2="98" y2="22" stroke="#1e3a8a" stroke-width="4" />
+                  <line x1="69" y1="22" x2="69" y2="48" stroke="#64748b" stroke-width="3" />
+                  <circle cx="69" cy="52" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" />
+                  <line x1="51" y1="52" x2="51" y2="96" stroke="#f97316" stroke-width="3" />
+                  <line x1="87" y1="52" x2="87" y2="105" stroke="#f97316" stroke-width="3" />
+                  <rect x="39" y="96" width="24" height="20" rx="3" fill="#2563eb" />
+                  <text x="69" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">2. Katrol</text>
+                </g>
+                <!-- 3. Bidang Miring -->
+                <g transform="translate(328,22)">
+                  <rect x="0" y="0" width="138" height="156" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" />
+                  <polygon points="24,116 114,116 114,54" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" />
+                  <g transform="translate(64,74) rotate(-34)">
+                    <rect x="-13" y="-16" width="26" height="18" rx="3" fill="#f97316" />
+                  </g>
+                  <text x="69" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">3. Bidang Miring</text>
+                </g>
+                <!-- 4. Roda Berporos -->
+                <g transform="translate(482,22)">
+                  <rect x="0" y="0" width="138" height="156" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2" />
+                  <circle cx="69" cy="68" r="34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="5" />
+                  <circle cx="69" cy="68" r="12" fill="#f97316" />
+                  <line x1="69" y1="34" x2="69" y2="102" stroke="#1d4ed8" stroke-width="3" />
+                  <line x1="35" y1="68" x2="103" y2="68" stroke="#1d4ed8" stroke-width="3" />
+                  <text x="69" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">4. Roda Berporos</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- PERTANYAAN PEMANTIK AWAL -->
+            <div class="callout callout-orange">
+              <strong>💡 Pertanyaan Pemantik:</strong>
+              <p>Jika kamu harus menaikkan drum berisi air seberat 800 N ke atas bak truk setinggi 1,5 meter, cara manakah yang terasa lebih ringan: mengangkatnya langsung secara vertikal, atau mendorongnya melalui papan miring sepanjang 3 meter? Mengapa demikian?</p>
+            </div>
+          </div>
+
+          <!-- FORM IDENTITAS & PETUNJUK PENGGUNAAN -->
+          <div class="side-stack">
+            <div class="card card-accent-blue">
+              <h3>🧑‍🎓 Identitas Peserta Didik</h3>
+              <p class="text-muted">Isi nama dan kelasmu sebelum memulai petualangan agar progres dan nilaimu tercatat otomatis.</p>
+              <form id="student-login-form" class="form-stack">
+                <div class="form-group">
+                  <label for="input-student-name">Nama Lengkap Siswa</label>
+                  <input type="text" id="input-student-name" placeholder="Contoh: Raka Pratama" required />
+                </div>
+                <div class="form-group">
+                  <label for="input-student-class">Kelas</label>
+                  <select id="input-student-class" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="VIII-A">VIII-A</option>
+                    <option value="VIII-B">VIII-B</option>
+                    <option value="VIII-C">VIII-C</option>
+                    <option value="VIII-D">VIII-D</option>
+                    <option value="VIII-E">VIII-E</option>
+                    <option value="VIII-F">VIII-F</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                  🚀 Mulai Belajar Sekarang
+                </button>
+              </form>
+
+              <div class="progress-summary-box">
+                <div class="progress-header">
+                  <span>Progres Belajar Kamu</span>
+                  <strong id="home-progress-pct">0%</strong>
+                </div>
+                <div class="progress-bar">
+                  <div id="home-progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="mini-stats-row">
+                  <span>Materi: <strong id="stat-materi-done">0/8</strong></span>
+                  <span>Nilai Game: <strong id="stat-game-score">0</strong></span>
+                  <span>Evaluasi: <strong id="stat-eval-score">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>🧭 Petunjuk Penggunaan</h3>
+              <ol class="guide-list">
+                <li><strong>Isi Identitas:</strong> Masukkan nama lengkap dan kelasmu pada formulir di atas.</li>
+                <li><strong>Eksplorasi Materi:</strong> Pelajari 8 topik pesawat sederhana beserta gambar, rumus, dan contoh soal.</li>
+                <li><strong>Uji Simulasi:</strong> Geser titik tumpu, pilih katrol, ubah kemiringan papan, dan putar roda berporos.</li>
+                <li><strong>Lab Perhitungan:</strong> Latih kemampuan menghitung gaya dan keuntungan mekanis langkah demi langkah.</li>
+                <li><strong>Mainkan Game Edukasi:</strong> Kumpulkan skor dari 5 misi permainan interaktif.</li>
+                <li><strong>Kerjakan Evaluasi:</strong> Selesaikan 20 soal evaluasi untuk mendapatkan nilai akhir &amp; mengirim laporan ke guru.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MENU MATERI PEMBELAJARAN -->
+      <section id="tab-materi" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>📘 Materi Pembelajaran Interaktif</h2>
+            <p class="text-muted">Pilih salah satu dari 8 topik di bawah untuk mempelajari konsep, ilustrasi visual, rumus, dan contoh perhitungan.</p>
+          </div>
+          <span class="pill pill-orange" id="materi-counter-pill">Selesai: 0 / 8 Topik</span>
+        </div>
+
+        <div class="materi-layout">
+          <aside class="materi-sidebar" id="materi-topic-list" aria-label="Daftar Topik Materi">
+            <!-- Diisi dinamis oleh script.js -->
+          </aside>
+          <article class="card materi-content-card" id="materi-detail-container">
+            <!-- Diisi dinamis oleh script.js -->
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. SIMULASI INTERAKTIF -->
+      <section id="tab-simulasi" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>⚙️ Simulasi Laboratorium Virtual</h2>
+            <p class="text-muted">Ubah variabel pada setiap pesawat sederhana dan amati perubahan animasi, gaya, serta keuntungan mekanisnya secara langsung.</p>
+          </div>
+        </div>
+
+        <div class="subtab-bar" role="tablist">
+          <button class="subtab-btn active" data-sim="tuas" type="button">1. Simulasi Tuas</button>
+          <button class="subtab-btn" data-sim="katrol" type="button">2. Simulasi Katrol</button>
+          <button class="subtab-btn" data-sim="bidang" type="button">3. Simulasi Bidang Miring</button>
+          <button class="subtab-btn" data-sim="roda" type="button">4. Simulasi Roda Berporos</button>
+        </div>
+
+        <!-- SIMULASI 1: TUAS -->
+        <div id="sim-panel-tuas" class="sim-panel active">
+          <div class="sim-grid">
+            <div class="card canvas-wrapper">
+              <canvas id="canvas-tuas" width="680" height="340"></canvas>
+              <div id="tuas-status-banner" class="sim-banner info">Status: Batang Seimbang!</div>
+            </div>
+            <div class="card control-panel">
+              <h3>🎛️ Kontrol Variabel Tuas</h3>
+              <div class="control-group">
+                <label>Posisi Titik Tumpu ($x_t$): <strong id="val-tuas-fulcrum">50</strong> cm</label>
+                <input type="range" id="ctrl-tuas-fulcrum" min="20" max="80" value="50" />
+              </div>
+              <div class="control-group">
+                <label>Posisi Beban ($x_b$): <strong id="val-tuas-loadpos">20</strong> cm</label>
+                <input type="range" id="ctrl-tuas-loadpos" min="5" max="90" value="20" />
+              </div>
+              <div class="control-group">
+                <label>Posisi Kuasa ($x_k$): <strong id="val-tuas-effortpos">80</strong> cm</label>
+                <input type="range" id="ctrl-tuas-effortpos" min="10" max="95" value="80" />
+              </div>
+              <div class="control-group">
+                <label>Gaya Beban ($w$): <strong id="val-tuas-load">300</strong> N</label>
+                <input type="range" id="ctrl-tuas-load" min="50" max="1000" step="10" value="300" />
+              </div>
+              <div class="control-group">
+                <label>Gaya Kuasa ($F$): <strong id="val-tuas-effort">300</strong> N</label>
+                <input type="range" id="ctrl-tuas-effort" min="20" max="1000" step="5" value="300" />
+              </div>
+              <button id="btn-tuas-balance" class="btn btn-orange btn-block" type="button">
+                ⚖️ Seimbangkan Gaya Kuasa Otomatis
+              </button>
+
+              <div class="formula-result-box" id="readout-tuas">
+                <!-- Diisi dinamis -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULASI 2: KATROL -->
+        <div id="sim-panel-katrol" class="sim-panel">
+          <div class="sim-grid">
+            <div class="card canvas-wrapper">
+              <canvas id="canvas-katrol" width="680" height="340"></canvas>
+              <div id="katrol-status-banner" class="sim-banner info">Katrol Tetap: Mengubah arah gaya tanpa memperkecil besar gaya.</div>
+            </div>
+            <div class="card control-panel">
+              <h3>🎛️ Kontrol Sistem Katrol</h3>
+              <div class="control-group">
+                <label for="ctrl-katrol-type">Jenis Katrol</label>
+                <select id="ctrl-katrol-type">
+                  <option value="tetap">Katrol Tetap (KM = 1)</option>
+                  <option value="bergerak">Katrol Bergerak / Bebas (KM = 2)</option>
+                  <option value="majemuk3">Katrol Majemuk / Takal (KM = 3)</option>
+                  <option value="majemuk4">Katrol Majemuk / Takal (KM = 4)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label>Berat Beban ($w$): <strong id="val-katrol-load">600</strong> N</label>
+                <input type="range" id="ctrl-katrol-load" min="100" max="1200" step="20" value="600" />
+              </div>
+              <div class="control-group">
+                <label>Ketinggian Angkat Beban ($h$): <strong id="val-katrol-height">2.0</strong> m</label>
+                <input type="range" id="ctrl-katrol-height" min="0.5" max="4.0" step="0.5" value="2.0" />
+              </div>
+              <div class="control-group">
+                <label>Simulasi Tarikan Tali: <strong id="val-katrol-pull">40</strong>%</label>
+                <input type="range" id="ctrl-katrol-pull" min="0" max="100" value="40" />
+              </div>
+              <div class="formula-result-box" id="readout-katrol">
+                <!-- Diisi dinamis -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULASI 3: BIDANG MIRING -->
+        <div id="sim-panel-bidang" class="sim-panel">
+          <div class="sim-grid">
+            <div class="card canvas-wrapper">
+              <canvas id="canvas-bidang" width="680" height="340"></canvas>
+              <div id="bidang-status-banner" class="sim-banner info">Semakin landai bidang miring, semakin kecil gaya dorong yang dibutuhkan.</div>
+            </div>
+            <div class="card control-panel">
+              <h3>🎛️ Kontrol Bidang Miring</h3>
+              <div class="control-group">
+                <label>Panjang Bidang Miring ($s$): <strong id="val-bidang-s">4.0</strong> m</label>
+                <input type="range" id="ctrl-bidang-s" min="2.0" max="8.0" step="0.5" value="4.0" />
+              </div>
+              <div class="control-group">
+                <label>Tinggi Bidang Miring ($h$): <strong id="val-bidang-h">1.5</strong> m</label>
+                <input type="range" id="ctrl-bidang-h" min="0.5" max="3.5" step="0.25" value="1.5" />
+              </div>
+              <div class="control-group">
+                <label>Berat Beban ($w$): <strong id="val-bidang-w">800</strong> N</label>
+                <input type="range" id="ctrl-bidang-w" min="100" max="1500" step="50" value="800" />
+              </div>
+              <div class="control-group">
+                <label>Posisi Benda di Papan: <strong id="val-bidang-pos">35</strong>%</label>
+                <input type="range" id="ctrl-bidang-pos" min="0" max="100" value="35" />
+              </div>
+              <div class="formula-result-box" id="readout-bidang">
+                <!-- Diisi dinamis -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULASI 4: RODA BERPOROS -->
+        <div id="sim-panel-roda" class="sim-panel">
+          <div class="sim-grid">
+            <div class="card canvas-wrapper">
+              <canvas id="canvas-roda" width="680" height="340"></canvas>
+              <div id="roda-status-banner" class="sim-banner info">Roda kemudi besar memudahkan memutar poros kemudi yang kecil.</div>
+            </div>
+            <div class="card control-panel">
+              <h3>🎛️ Kontrol Roda Berporos</h3>
+              <div class="control-group">
+                <label>Jari-jari Roda Luar ($R$): <strong id="val-roda-R">30</strong> cm</label>
+                <input type="range" id="ctrl-roda-R" min="15" max="50" step="1" value="30" />
+              </div>
+              <div class="control-group">
+                <label>Jari-jari Poros ($r$): <strong id="val-roda-r">6</strong> cm</label>
+                <input type="range" id="ctrl-roda-r" min="3" max="14" step="1" value="6" />
+              </div>
+              <div class="control-group">
+                <label>Gaya Beban pada Poros ($w$): <strong id="val-roda-w">500</strong> N</label>
+                <input type="range" id="ctrl-roda-w" min="100" max="1000" step="25" value="500" />
+              </div>
+              <div class="control-group">
+                <label>Sudut Putaran Roda: <strong id="val-roda-angle">45</strong>°</label>
+                <input type="range" id="ctrl-roda-angle" min="0" max="360" step="5" value="45" />
+              </div>
+              <div class="formula-result-box" id="readout-roda">
+                <!-- Diisi dinamis -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LABORATORIUM PERHITUNGAN -->
+      <section id="tab-lab" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>🧮 Laboratorium Perhitungan Interaktif</h2>
+            <p class="text-muted">Pilih besaran yang ingin dihitung, masukkan angka dari soalmu, dan lihat langkah penyelesaiannya secara bertahap.</p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="card">
+            <h3>1. Pilih Jenis Perhitungan</h3>
+            <div class="form-group">
+              <label for="lab-calc-type">Rumus / Besaran Fisika</label>
+              <select id="lab-calc-type">
+                <option value="km_umum">1. Keuntungan Mekanis Umum (KM = w / F)</option>
+                <option value="tuas_f">2. Gaya Kuasa pada Tuas (F = w × lb / lk)</option>
+                <option value="tuas_w">3. Gaya Beban pada Tuas (w = F × lk / lb)</option>
+                <option value="tuas_lk">4. Panjang Lengan Kuasa Tuas (lk = w × lb / F)</option>
+                <option value="tuas_lb">5. Panjang Lengan Beban Tuas (lb = F × lk / w)</option>
+                <option value="bidang_f">6. Gaya Kuasa pada Bidang Miring (F = w × h / s)</option>
+                <option value="katrol_f">7. Gaya Kuasa pada Sistem Katrol (F = w / KM)</option>
+                <option value="roda_km">8. Keuntungan Mekanis &amp; Gaya Roda Berporos (KM = R / r)</option>
+              </select>
+            </div>
+
+            <div id="lab-inputs-container" class="form-stack">
+              <!-- Input dinamis berdasarkan rumus -->
+            </div>
+
+            <button id="btn-lab-calculate" class="btn btn-primary btn-block" type="button">
+              🔍 Hitung &amp; Tampilkan Langkah Penyelesaian
+            </button>
+          </div>
+
+          <div class="card">
+            <h3>2. Langkah Penyelesaian Bertahap</h3>
+            <div id="lab-solution-output" class="solution-box">
+              <p class="text-muted">Masukkan nilai pada panel sebelah kiri lalu tekan tombol <strong>Hitung</strong> untuk melihat uraian langkah penyelesaian secara lengkap.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GAME EDUKASI -->
+      <section id="tab-game" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>🎮 Arena Game Edukasi Pesawat Sederhana</h2>
+            <p class="text-muted">Selesaikan 5 mode permainan interaktif di bawah ini untuk menguji pemahamanmu dan mengumpulkan skor total.</p>
+          </div>
+          <div class="game-scoreboard">
+            <span>Total Skor Game:</span>
+            <strong id="game-total-score">0 / 100</strong>
+          </div>
+        </div>
+
+        <div class="game-mode-grid" id="game-mode-cards">
+          <button class="game-card-btn active" data-game="tebak" type="button">
+            <span class="game-icon">🖼️</span>
+            <strong>1. Tebak Gambar</strong>
+            <small id="score-badge-tebak">Skor: 0/20</small>
+          </button>
+          <button class="game-card-btn" data-game="cocok" type="button">
+            <span class="game-icon">🔗</span>
+            <strong>2. Cocokkan Alat</strong>
+            <small id="score-badge-cocok">Skor: 0/20</small>
+          </button>
+          <button class="game-card-btn" data-game="benarsalah" type="button">
+            <span class="game-icon">⚡</span>
+            <strong>3. Benar / Salah</strong>
+            <small id="score-badge-benarsalah">Skor: 0/20</small>
+          </button>
+          <button class="game-card-btn" data-game="hitung" type="button">
+            <span class="game-icon">🧠</span>
+            <strong>4. Tantangan Hitung</strong>
+            <small id="score-badge-hitung">Skor: 0/20</small>
+          </button>
+          <button class="game-card-btn" data-game="misi" type="button">
+            <span class="game-icon">🧭</span>
+            <strong>5. Misi Petualangan</strong>
+            <small id="score-badge-misi">Skor: 0/20</small>
+          </button>
+        </div>
+
+        <div class="card game-stage-card" id="game-stage">
+          <!-- Area permainan dirender oleh script.js -->
+        </div>
+      </section>
+
+      <!-- 6. EVALUASI PEMBELAJARAN -->
+      <section id="tab-evaluasi" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>📝 Evaluasi Akhir Pembelajaran</h2>
+            <p class="text-muted">Terdiri dari 20 soal: 10 Soal Konseptual, 5 Soal Identifikasi Gambar, dan 5 Soal Perhitungan (Level Mudah, Sedang, Menantang).</p>
+          </div>
+        </div>
+
+        <div id="eval-container">
+          <!-- Soal atau hasil evaluasi dirender oleh script.js -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       AREA UTAMA HALAMAN GURU
+  ========================================================== -->
+  <div id="teacher-portal" class="hidden">
+    <main class="container main-content">
+      <!-- LAYAR LOGIN GURU -->
+      <section id="teacher-login-section" class="auth-wrapper">
+        <div class="card auth-card">
+          <div class="auth-icon">🔐</div>
+          <h2>Portal Dashboard Guru IPA</h2>
+          <p class="text-muted">
+            Autentikasi terverifikasi melalui backend <strong>Google Apps Script</strong> agar PIN guru tidak tersimpan di kode halaman siswa.
+          </p>
+
+          <form id="teacher-login-form" class="form-stack">
+            <div class="form-group">
+              <label for="teacher-gas-url-login">URL Web App Google Apps Script</label>
+              <input type="url" id="teacher-gas-url-login" placeholder="https://script.google.com/macros/s/.../exec" />
+              <small class="text-muted">Kosongkan sementara jika ingin masuk ke Mode Pratinjau Lokal (tanpa cloud).</small>
+            </div>
+            <div class="form-group">
+              <label for="teacher-pin-input">PIN Akses Guru</label>
+              <input type="password" id="teacher-pin-input" placeholder="Masukkan PIN Guru dari Script Properties" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Masuk Dashboard Guru</button>
+            <button type="button" id="btn-teacher-local-preview" class="btn btn-outline btn-block">
+              Masuk Mode Pratinjau Lokal (Data Browser)
+            </button>
+          </form>
+          <div id="teacher-login-msg" class="feedback-msg hidden"></div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD GURU AKTIF -->
+      <section id="teacher-dashboard-section" class="hidden">
+        <div class="section-header">
+          <div>
+            <h2>📊 Dashboard Guru — Monitoring Hasil Belajar</h2>
+            <p class="text-muted">Rekap nilai game, evaluasi akhir, grafik perkembangan siswa, serta akses langsung ke Google Spreadsheet dan Google Docs.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sync-sheet" class="btn btn-primary btn-sm" type="button">🔄 Sinkronkan Google Sheets</button>
+            <button id="btn-export-csv" class="btn btn-orange btn-sm" type="button">📥 Unduh Excel / CSV</button>
+            <button id="btn-teacher-logout" class="btn btn-outline btn-sm" type="button">Keluar</button>
+          </div>
+        </div>
+
+        <!-- KARTU STATISTIK -->
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <span class="kpi-label">Jumlah Siswa</span>
+            <strong class="kpi-value" id="kpi-count">0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Nilai Rata-Rata</span>
+            <strong class="kpi-value text-blue" id="kpi-avg">0.0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Nilai Tertinggi</span>
+            <strong class="kpi-value text-green" id="kpi-max">0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Nilai Terendah</span>
+            <strong class="kpi-value text-orange" id="kpi-min">0</strong>
+          </div>
+        </div>
+
+        <!-- TAUTAN GOOGLE WORKSPACE (SPREADSHEET & DOCS) -->
+        <div class="card workspace-bar">
+          <div class="workspace-links">
+            <a id="link-gsheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">
+              📗 Buka Google Spreadsheet
+            </a>
+            <a id="link-gdoc-materi" href="https://docs.google.com/document" target="_blank" rel="noopener noreferrer" class="btn btn-blue-soft btn-sm">
+              📄 Docs: Materi Pembelajaran
+            </a>
+            <a id="link-gdoc-lkpd" href="https://docs.google.com/document" target="_blank" rel="noopener noreferrer" class="btn btn-blue-soft btn-sm">
+              📝 Docs: LKPD Siswa
+            </a>
+            <a id="link-gdoc-latihan" href="https://docs.google.com/document" target="_blank" rel="noopener noreferrer" class="btn btn-blue-soft btn-sm">
+              ✏️ Docs: Latihan Soal
+            </a>
+            <a id="link-gdoc-panduan" href="https://docs.google.com/document" target="_blank" rel="noopener noreferrer" class="btn btn-blue-soft btn-sm">
+              📘 Docs: Panduan Guru
+            </a>
+          </div>
+          <button id="btn-toggle-settings" class="btn btn-outline btn-sm" type="button">⚙️ Ubah Tautan Google</button>
+        </div>
+
+        <!-- PENGATURAN TAUTAN GOOGLE -->
+        <div id="google-settings-panel" class="card hidden">
+          <h3>⚙️ Pengaturan Integrasi Google Apps Script, Spreadsheet &amp; Google Docs</h3>
+          <form id="google-links-form" class="settings-grid">
+            <div class="form-group">
+              <label for="cfg-gas-url">URL Web App Google Apps Script (Backend)</label>
+              <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-sheet-url">Tautan Google Spreadsheet Database</label>
+              <input type="url" id="cfg-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-doc-materi">Tautan Google Docs — Materi Pembelajaran</label>
+              <input type="url" id="cfg-doc-materi" placeholder="https://docs.google.com/document/d/..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-doc-lkpd">Tautan Google Docs — LKPD</label>
+              <input type="url" id="cfg-doc-lkpd" placeholder="https://docs.google.com/document/d/..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-doc-latihan">Tautan Google Docs — Latihan Soal</label>
+              <input type="url" id="cfg-doc-latihan" placeholder="https://docs.google.com/document/d/..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-doc-panduan">Tautan Google Docs — Panduan Guru</label>
+              <input type="url" id="cfg-doc-panduan" placeholder="https://docs.google.com/document/d/..." />
+            </div>
+            <div class="settings-actions">
+              <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan Tautan</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- GRAFIK & FILTER REKAP NILAI -->
+        <div class="teacher-main-grid">
+          <div class="card">
+            <h3>📈 Grafik Nilai Akhir Siswa</h3>
+            <canvas id="teacher-chart-canvas" width="520" height="270"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="table-toolbar">
+              <h3>📋 Rekap Hasil Belajar Siswa</h3>
+              <div class="filter-row">
+                <select id="filter-class">
+                  <option value="ALL">Semua Kelas</option>
+                  <option value="VIII-A">VIII-A</option>
+                  <option value="VIII-B">VIII-B</option>
+                  <option value="VIII-C">VIII-C</option>
+                  <option value="VIII-D">VIII-D</option>
+                  <option value="VIII-E">VIII-E</option>
+                  <option value="VIII-F">VIII-F</option>
+                </select>
+                <input type="search" id="filter-search" placeholder="Cari nama siswa..." />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Tanggal</th>
+                    <th>Nilai Game</th>
+                    <th>Nilai Evaluasi</th>
+                    <th>Nilai Akhir</th>
+                    <th>Durasi</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-table-body">
+                  <!-- Diisi dinamis -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="container">
+      <p><strong>Petualangan Pesawat Sederhana – IPA Kelas VIII SMP/MTs</strong> • Dikembangkan untuk Pembelajaran Aktif, Simulasi &amp; Gamifikasi.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
